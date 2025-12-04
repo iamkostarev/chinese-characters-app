@@ -1,0 +1,687 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2487.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ru"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Приложение HSK 1: Иероглифы по урокам&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Подключаем Tailwind CSS для красивого и адаптивного дизайна --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Подключаем Hanzi Writer для анимации порядка черт и викторины --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/hanzi-writer@2.0.2/dist/hanzi-writer.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Устанавливаем шрифт Inter */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f7f7f7;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: flex-start;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 800px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Стили для контейнеров */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.drawing-target {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #fff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 2px solid #a8a29e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 6px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.info-box {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #eff6ff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #1e40af;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-left: 4px solid #3b82f6;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Стили кнопок */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.action-button {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.15s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.action-button:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-1px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-button {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom-width: 3px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: #3b82f6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #3b82f6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tab-inactive {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #6b7280;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Адаптивный сброс ширины для HanziWriter SVG */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.drawing-target &gt; svg {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1 class="text-3xl font-bold text-gray-800 mb-4 text-center"&gt;Практика Иероглифов HSK 1&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Навигация по урокам --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="flex flex-wrap gap-2 justify-center mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-lesson="1" class="lesson-nav-button bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-4 rounded-full text-sm shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Урок 1 (你好)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-lesson="2" class="lesson-nav-button bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-4 rounded-full text-sm shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Урок 2 (谢谢)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-lesson="3" class="lesson-nav-button bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-4 rounded-full text-sm shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Урок 3 (名字)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Навигация по вкладкам --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="flex border-b border-gray-200 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="practice" class="tab-button tab-active px-4 py-2 text-md focus:outline-none"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>1. Практика (Гайд)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button data-tab="quiz" class="tab-button tab-inactive px-4 py-2 text-md focus:outline-none ml-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>2. Тест (Написание по памяти)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Блок информации о текущем слове --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="info-box p-4 mb-6 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-col sm:flex-row justify-between items-start sm:items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-xl font-semibold mb-2 sm:mb-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Урок: &lt;span id="currentLesson" class="font-black text-2xl"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- В режиме теста контейнер с иероглифом скрывается. Убраны все анимации. --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-3xl font-black mb-1" id="currentIdeogramContainer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Иероглиф: &lt;span id="currentIdeogram"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-xl font-mono" id="pinyin"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg" id="meaning"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Контент вкладок --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="practiceContent" class="tab-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Режим Практики: Анимация и Ручное рисование без контура --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-6"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Колонка 1: Анимация (Гайд) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-md font-medium text-gray-700 mb-2"&gt;Посмотрите правильный порядок черт:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="animationTarget" class="drawing-target w-full aspect-square border-gray-400"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="animateButton" class="action-button bg-gray-600 hover:bg-gray-700 text-white w-full font-bold py-2 px-4 rounded-lg shadow-md mt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Повторить Анимацию</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Колонка 2: Ручная практика (Без контура) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-md font-medium text-gray-700 mb-2"&gt;Напишите здесь (по памяти, без подсказки контура):&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="handwritingTarget" class="drawing-target w-full aspect-square border-blue-500"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="clearPracticeButton" class="action-button bg-red-500 hover:bg-red-600 text-white w-full font-bold py-2 px-4 rounded-lg shadow-md mt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Стереть написанное</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="quizContent" class="tab-content hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Режим Теста: Написание по памяти с проверкой (Иероглиф скрыт) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-md font-medium text-gray-700 mb-2" id="quizStatusText"&gt;Напишите иероглиф здесь (Нажмите "Начать тест"):&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Место для HanziWriter Quiz --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="quizTarget" class="drawing-target w-full md:w-1/2 aspect-square border-blue-500"&gt;&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Кнопки управления тестом --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex gap-4 w-full md:w-1/2 mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="startQuizButton" class="action-button bg-blue-500 hover:bg-blue-600 text-white w-2/3 font-bold py-3 px-4 rounded-lg shadow-md text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Начать тест</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="clearQuizButton" class="action-button bg-red-500 hover:bg-red-600 text-white w-1/3 font-bold py-3 px-4 rounded-lg shadow-md text-lg" disabled&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Сброс</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Кнопка "Показать ответ" --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="showAnswerButton" class="action-button bg-yellow-500 hover:bg-yellow-600 text-white w-full md:w-1/2 font-bold py-2 px-4 rounded-lg shadow-md mt-4 hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Показать иероглиф</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Кнопки навигации по словам --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="flex justify-between gap-4 mt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="prevButton" class="action-button bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-6 rounded-full shadow-lg text-lg flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>← Предыдущее слово</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="nextButton" class="action-button bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full shadow-lg text-lg flex-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Следующее слово →</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Поле для сообщений --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="message" class="mt-4 p-3 text-center rounded-lg font-medium hidden"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 1. Структура данных HSK 1 по урокам ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const hsk1Lessons = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>1: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: "Приветствия",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>words: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "你", pinyin: "nǐ", meaning: "ты" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "您", pinyin: "nín", meaning: "Вы (вежл.)" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "好", pinyin: "hǎo", meaning: "хороший" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "对", pinyin: "duì", meaning: "правильный (часть '对不起')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "不", pinyin: "bù", meaning: "нет; не (часть '对不起')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "起", pinyin: "qǐ", meaning: "вставать (часть '对不起')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "没", pinyin: "méi", meaning: "нет; не (часть '没关系')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "关", pinyin: "guān", meaning: "закрывать (часть '没关系')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "系", pinyin: "xì", meaning: "связь (часть '没关系')" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>2: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: "Благодарность и прощание",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>words: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "谢", pinyin: "xiè", meaning: "благодарить (часть '谢谢')" },<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "客", pinyin: "kè", meaning: "гость (часть '不客气')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "气", pinyin: "qì", meaning: "воздух; вежливость (часть '不客气')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "再", pinyin: "zài", meaning: "снова" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "见", pinyin: "jiàn", meaning: "видеть" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>3: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>title: "Имена, личности, страны",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>words: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "叫", pinyin: "jiào", meaning: "звать; называться" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "什", pinyin: "shén", meaning: "что? (часть '什么')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "么", pinyin: "me", meaning: "частица (часть '什么')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "名", pinyin: "míng", meaning: "имя" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "字", pinyin: "zì", meaning: "иероглиф" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "我", pinyin: "wǒ", meaning: "я" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "他", pinyin: "tā", meaning: "он" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "她", pinyin: "tā", meaning: "она" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "们", pinyin: "men", meaning: "суффикс мн. ч." },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "是", pinyin: "shì", meaning: "быть; являться" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "老", pinyin: "lǎo", meaning: "старый; опытный (часть '老师')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "师", pinyin: "shī", meaning: "учитель; мастер (часть '老师')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "吗", pinyin: "ma", meaning: "вопросительная частица" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "学", pinyin: "xué", meaning: "учиться (часть '学生')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "生", pinyin: "shēng", meaning: "рождаться; ученик (часть '学生')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "人", pinyin: "rén", meaning: "человек" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "中", pinyin: "zhōng", meaning: "середина (часть '中国')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "国", pinyin: "guó", meaning: "страна (часть '中国')" },</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ char: "美", pinyin: "měi", meaning: "красивый (часть '美国')" },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 2. Глобальные переменные состояния ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let currentLessonId = 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let currentWordIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let currentTab = 'practice';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let writerAnimation = null; // Для анимации порядка черт (Практика)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let writerHandwriting = null; // Для ручного рисования (Практика)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let writerQuiz = null; // Для режима викторины (Тест)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let isQuizActive = false;<span class="Apple-converted-space"> </span></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Элементы DOM</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const lessonButtons = document.querySelectorAll('.lesson-nav-button');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tabButtons = document.querySelectorAll('.tab-button');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const animationTargetDiv = document.getElementById('animationTarget');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const handwritingTargetDiv = document.getElementById('handwritingTarget');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const quizTargetDiv = document.getElementById('quizTarget');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const ideogramContainer = document.getElementById('currentIdeogramContainer');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const currentIdeogramSpan = document.getElementById('currentIdeogram');</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 3. Функции Рисования и Hanzi Writer ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function setupPracticeWriters(char) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>animationTargetDiv.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>handwritingTargetDiv.innerHTML = '';</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const sizeAnimation = animationTargetDiv.clientWidth;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const sizeHandwriting = handwritingTargetDiv.clientWidth;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerAnimation = HanziWriter.create('animationTarget', char, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>width: sizeAnimation,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>height: sizeAnimation,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>padding: 5,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showOutline: true,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>strokeColor: '#a8a29e',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>drawingColor: '#f87171',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showHintAfterMisses: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>highlightOnComplete: false<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerAnimation.animateCharacter();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerHandwriting = HanziWriter.create('handwritingTarget', char, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>width: sizeHandwriting,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>height: sizeHandwriting,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>padding: 5,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showOutline: false,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>drawingColor: '#1d4ed8',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showHintAfterMisses: 0<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerHandwriting.quiz({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showOutline: false,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>showHintAfterMisses: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>allowMistakes: true,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>highlightOnComplete: false<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.error("Ошибка при создании Hanzi Writer:", char, error);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animationTargetDiv.innerHTML = `&lt;div class="flex justify-center items-center w-full h-full text-9xl text-gray-800"&gt;${char}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>handwritingTargetDiv.innerHTML = `&lt;div class="flex justify-center items-center w-full h-full text-9xl text-gray-800"&gt;${char}&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerAnimation = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerHandwriting = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function startQuiz() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const word = hsk1Lessons[currentLessonId].words[currentWordIndex];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const char = word.char;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const size = quizTargetDiv.clientWidth;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>quizTargetDiv.innerHTML = '';<span class="Apple-converted-space"> </span></p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerQuiz = HanziWriter.create('quizTarget', char, {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>width: size,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>height: size,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>padding: 5,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showOutline: false,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>showHintAfterMisses: 1,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>highlightOnComplete: true,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>drawingColor: '#1d4ed8',<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>onComplete: (summary) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showMessage(`Поздравляем! Вы правильно написали иероглиф ${summary.character}.`, 'success');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isQuizActive = false;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>updateQuizButtons(false);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Показываем иероглиф</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ideogramContainer.classList.remove('invisible');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>ideogramContainer.classList.add('quiz-revealed');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById('showAnswerButton').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Важно: обновить текст, так как в скрытом состоянии он мог быть пустым</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentIdeogramSpan.textContent = char;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                </span>onError: (error) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (error.reason === 'stroke incorrect') {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>showMessage('Неправильная черта. Попробуйте еще раз или нажмите "Показать иероглиф".', 'error');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerQuiz.quiz({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showOutline: false,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>showHintAfterMisses: 1,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>hintColor: '#fca5a5'<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>isQuizActive = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateQuizButtons(true);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('quizStatusText').textContent = 'Пишите здесь по памяти:';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// ГАРАНТИЯ: Убеждаемся, что иероглиф скрыт перед показом сообщения</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ideogramContainer.classList.add('invisible');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentIdeogramSpan.textContent = '';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage(`Тест начат. Используя пиньинь и перевод как подсказку, напишите иероглиф.`, 'info');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('showAnswerButton').classList.remove('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.error("Ошибка при создании Hanzi Writer Quiz:", char, error);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>quizTargetDiv.innerHTML = `&lt;div class="flex justify-center items-center w-full h-full text-lg text-red-500"&gt;Ошибка: Нет данных для этого иероглифа.&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerQuiz = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>isQuizActive = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateQuizButtons(false);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('showAnswerButton').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateQuizButtons(isActive) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const startBtn = document.getElementById('startQuizButton');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const clearBtn = document.getElementById('clearQuizButton');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (isActive) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startBtn.classList.add('opacity-50', 'cursor-not-allowed');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearBtn.classList.remove('opacity-50', 'cursor-not-allowed');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startBtn.textContent = 'Тест активен';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startBtn.disabled = false;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startBtn.classList.remove('opacity-50', 'cursor-not-allowed');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearBtn.disabled = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearBtn.classList.add('opacity-50', 'cursor-not-allowed');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startBtn.textContent = 'Начать тест';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('quizStatusText').textContent = 'Напишите иероглиф здесь (Нажмите "Начать тест"):';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 4. Логика Вкладок ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function switchTab(tabName) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>currentTab = tabName;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Моментальное скрытие иероглифа ДО обновления UI, если переходим в quiz</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (tabName === 'quiz' &amp;&amp; !ideogramContainer.classList.contains('quiz-revealed')) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ideogramContainer.classList.add('invisible');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentIdeogramSpan.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('practiceContent').classList.toggle('hidden', tabName !== 'practice');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('quizContent').classList.toggle('hidden', tabName !== 'quiz');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>tabButtons.forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (btn.dataset.tab === tabName) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.replace('tab-inactive', 'tab-active');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.replace('tab-active', 'tab-inactive');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (tabName !== 'quiz') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ideogramContainer.classList.remove('quiz-revealed');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateInfoDisplay();</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (tabName === 'practice') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resetQuiz();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const word = hsk1Lessons[currentLessonId].words[currentWordIndex];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setupPracticeWriters(word.char);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (tabName === 'quiz') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resetQuiz();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const size = quizTargetDiv.clientWidth;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>quizTargetDiv.innerHTML = `&lt;div class="flex justify-center items-center w-full h-full text-2xl text-gray-400"&gt;Нажмите "Начать тест"&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateInfoDisplay() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const word = hsk1Lessons[currentLessonId].words[currentWordIndex];</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('currentLesson').textContent = `${currentLessonId} (${hsk1Lessons[currentLessonId].title})`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('pinyin').textContent = word.pinyin;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('meaning').textContent = word.meaning;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ЛОГИКА "INVISIBLE" для мгновенного скрытия без перерисовки</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isHiddenInQuiz = (currentTab === 'quiz' &amp;&amp; !ideogramContainer.classList.contains('quiz-revealed'));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (isHiddenInQuiz) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentIdeogramSpan.textContent = ''; // Стираем текст</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ideogramContainer.classList.add('invisible'); // Используем invisible (visibility: hidden) вместо opacity</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ideogramContainer.classList.remove('opacity-0'); // Убираем старый класс, чтобы не путаться</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentIdeogramSpan.textContent = word.char;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ideogramContainer.classList.remove('invisible');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ideogramContainer.classList.remove('opacity-0');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 5. Основная Логика Навигации и Загрузки ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadCurrentWord() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// ПРЕДВАРИТЕЛЬНОЕ ДЕЙСТВИЕ: Если мы в режиме теста, скрыть все сразу</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (currentTab === 'quiz') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ideogramContainer.classList.add('invisible');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentIdeogramSpan.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const lesson = hsk1Lessons[currentLessonId];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const word = lesson.words[currentWordIndex];</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>ideogramContainer.classList.remove('quiz-revealed');<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateInfoDisplay();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>resetQuiz();<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (currentTab === 'practice') {</p>
+<p class="p1"><span class="Apple-converted-space">             </span>setupPracticeWriters(word.char);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let messageChar = currentTab === 'practice' ? `${word.char} (${word.pinyin})` : `иероглиф`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>showMessage(`Урок ${currentLessonId}: ${lesson.title}. Изучаем: ${messageChar}`, 'info');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateNavigationButtons();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function resetQuiz() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>quizTargetDiv.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>writerQuiz = null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>isQuizActive = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateQuizButtons(false);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ideogramContainer.classList.remove('invisible', 'quiz-revealed');<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('showAnswerButton').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateInfoDisplay();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function switchLesson(newLessonId) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>newLessonId = parseInt(newLessonId);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!hsk1Lessons[newLessonId]) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>currentLessonId = newLessonId;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>currentWordIndex = 0;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>lessonButtons.forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const lessonId = parseInt(btn.dataset.lesson);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (lessonId === currentLessonId) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.replace('bg-gray-300', 'bg-blue-600');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.replace('hover:bg-gray-400', 'hover:bg-blue-700');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.replace('text-gray-800', 'text-white');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.replace('bg-blue-600', 'bg-gray-300');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.replace('hover:bg-blue-700', 'hover:bg-gray-400');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.replace('text-white', 'text-gray-800');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>loadCurrentWord();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function updateNavigationButtons() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const wordsInLesson = hsk1Lessons[currentLessonId].words.length;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const prevBtn = document.getElementById('prevButton');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const nextBtn = document.getElementById('nextButton');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>prevBtn.disabled = (currentWordIndex === 0);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>nextBtn.disabled = (currentWordIndex === wordsInLesson - 1);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>[prevBtn, nextBtn].forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (btn.disabled) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.add('opacity-50', 'cursor-not-allowed');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.remove('opacity-50', 'cursor-not-allowed');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 6. Логика Адаптивности ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function resizeElements() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const sizeAnimation = animationTargetDiv.clientWidth;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const sizeHandwriting = handwritingTargetDiv.clientWidth;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const sizeQuiz = quizTargetDiv.clientWidth;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (writerAnimation &amp;&amp; typeof writerAnimation.updateDimensions === 'function') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerAnimation.updateDimensions({ width: sizeAnimation, height: sizeAnimation });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (writerHandwriting &amp;&amp; typeof writerHandwriting.updateDimensions === 'function') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerHandwriting.updateDimensions({ width: sizeHandwriting, height: sizeHandwriting });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (writerQuiz &amp;&amp; typeof writerQuiz.updateDimensions === 'function') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerQuiz.updateDimensions({ width: sizeQuiz, height: sizeQuiz });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (isQuizActive) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>writerQuiz.quiz({ showOutline: false, showHintAfterMisses: 1, hintColor: '#fca5a5' });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else if (currentTab === 'quiz' &amp;&amp; !isQuizActive) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>quizTargetDiv.innerHTML = `&lt;div class="flex justify-center items-center w-full h-full text-2xl text-gray-400"&gt;Нажмите "Начать тест"&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 7. Логика Кнопок и Событий ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('prevButton').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (currentWordIndex &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentWordIndex--;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>loadCurrentWord();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('nextButton').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (currentWordIndex &lt; hsk1Lessons[currentLessonId].words.length - 1) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentWordIndex++;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>loadCurrentWord();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('animateButton').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (writerAnimation &amp;&amp; typeof writerAnimation.animateCharacter === 'function') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerAnimation.animateCharacter();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage('Анимация порядка черт повторяется.', 'info');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage('Для этого слова нет данных об анимации.', 'info');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('clearPracticeButton').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (writerHandwriting &amp;&amp; typeof writerHandwriting.quiz === 'function') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerHandwriting.quiz({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showOutline: false,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>showHintAfterMisses: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>allowMistakes: true,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>highlightOnComplete: false<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage('Написанное стерто.', 'info');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('startQuizButton').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!isQuizActive) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>startQuiz();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Гарантированное скрытие при старте</p>
+<p class="p1"><span class="Apple-converted-space">            </span>ideogramContainer.classList.add('invisible');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentIdeogramSpan.textContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('clearQuizButton').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (writerQuiz &amp;&amp; isQuizActive) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerQuiz.quiz({</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showOutline: false,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>showHintAfterMisses: 1,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>hintColor: '#fca5a5'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage('Текущая попытка сброшена. Начинайте писать заново!', 'info');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('showAnswerButton').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ideogramContainer.classList.remove('invisible');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>ideogramContainer.classList.add('quiz-revealed');<span class="Apple-converted-space"> </span></p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Восстанавливаем текст иероглифа, так как он был стерт</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const word = hsk1Lessons[currentLessonId].words[currentWordIndex];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>currentIdeogramSpan.textContent = word.char;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (writerQuiz &amp;&amp; typeof writerQuiz.animateCharacter === 'function') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>writerQuiz.animateCharacter();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>showMessage('Вы показали иероглиф. Для начала новой попытки нажмите "Начать тест".', 'info');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>isQuizActive = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateQuizButtons(false);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('showAnswerButton').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>lessonButtons.forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const lessonId = parseInt(btn.dataset.lesson);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (lessonId !== currentLessonId) {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>switchLesson(lessonId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>tabButtons.forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>btn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>switchTab(btn.dataset.tab);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 8. Управление Сообщениями ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function showMessage(text, type) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const messageBox = document.getElementById('message');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>messageBox.className = 'mt-4 p-3 text-center rounded-lg font-medium';</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>switch (type) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>case 'success':</p>
+<p class="p1"><span class="Apple-converted-space">                </span>messageBox.classList.add('bg-green-100', 'text-green-800');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>case 'info':</p>
+<p class="p1"><span class="Apple-converted-space">                </span>messageBox.classList.add('bg-blue-100', 'text-blue-800');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>case 'error':</p>
+<p class="p1"><span class="Apple-converted-space">                </span>messageBox.classList.add('bg-red-100', 'text-red-800');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>default:</p>
+<p class="p1"><span class="Apple-converted-space">                </span>messageBox.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>messageBox.textContent = text;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>messageBox.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// --- 9. Инициализация ---</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.addEventListener('resize', resizeElements);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>window.onload = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>switchLesson(1);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>resizeElements();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>switchTab('practice');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
